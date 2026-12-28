@@ -1,30 +1,19 @@
-TaskManagerAPI
+# TaskManagerAPI
 
-A simple .NET 8 Web API for task management.
-Supports creating, reading, updating, and deleting tasks with an InMemory database, DTOs, and Swagger UI for testing endpoints.
+A small REST API for tasks, built with ASP.NET Core 8 and Entity Framework Core. I wrote it during my backend internship to learn controllers, DTOs and EF Core.
 
-🧩 Tech Stack
+| Method | Route | |
+|---|---|---|
+| GET | `/api/task` | list tasks, newest first |
+| GET | `/api/task/{id}` | one task |
+| POST | `/api/task` | create |
+| PUT | `/api/task/{id}` | update |
+| PATCH | `/api/task/{id}/complete` | mark as completed |
+| DELETE | `/api/task/{id}` | delete |
 
-ASP.NET Core 8
-
-Entity Framework Core (InMemory)
-
-Swagger / OpenAPI
-
-🚀 Run
-dotnet restore
+```
+cd TaskManagerAPI
 dotnet run
-# Open Swagger at: http://localhost:5000/swagger
+```
 
-📂 Project Structure
-
-Entities/ → Data models
-
-DTOs/ → Data Transfer Objects
-
-Data/ → EF Core context
-
-Controllers/ → API endpoints
-The InMemory database is not persistent — data resets on each run.
-
-Replace with SQL Server or PostgreSQL for production.
+Swagger UI is available at `/swagger`. Data is kept in an in-memory database, so it resets on every run.
